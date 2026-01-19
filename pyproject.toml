@@ -1,0 +1,39 @@
+[project]
+name = "20251202"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.10.8",
+    "numpy>=2.4.1",
+    "pandas>=2.3.3",
+    "scipy>=1.17.0",
+]
+
+[dependency-groups]
+dev = [
+    "poethepoet>=0.40.0",
+    "pre-commit>=4.5.1",
+    "pre-commit-uv>=4.2.0",
+    "ruff>=0.14.13",
+    "ty>=0.0.12",
+]
+
+[tool.ruff]
+line-length = 88
+lint.select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ty]
+# Astral ty settings
+
+[tool.poe.tasks]
+lint = "uv run ruff check . --fix"
+fmt = "uv run ruff format ."
+ty = "uv run ty check"
+
+sequence = ["fmt", "lint", "ty"]
+check = ["lint", "ty"]

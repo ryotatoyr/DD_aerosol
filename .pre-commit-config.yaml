@@ -1,0 +1,13 @@
+﻿repos:
+  - repo: local
+    hooks:
+      - id: poethepoet-check
+        name: poethepoet check
+        entry: uv run --no-sync poe sequence
+        language: system
+        pass_filenames: false
+
+# CI/CD configuration
+ci:
+  autoupdate_commit_msg: "chore: update pre-commit hooks"
+  autoupdate_schedule: monthly
